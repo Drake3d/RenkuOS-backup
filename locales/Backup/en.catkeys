@@ -1,4 +1,4 @@
-1	english	x-vnd.RenkuOS-Backup	485735488
+1	english	x-vnd.RenkuOS-Backup	2291837921
 Personal files, left out by \"Setup only\"	MainWindow		Personal files, left out by \"Setup only\"
 Packages of this build of RenkuOS	MainWindow		Packages of this build of RenkuOS
 System apps installed by hand	Scanner		System apps installed by hand
@@ -20,6 +20,7 @@ System caches	Scanner		System caches
 Looking failed.	MainWindow		Looking failed.
 Left out	MainWindow		Left out
 {0, plural, one{# file over 3.5 GiB, stored in parts}other{# files over 3.5 GiB, stored in parts}}	MainWindow		{0, plural, one{# file over 3.5 GiB, stored in parts}other{# files over 3.5 GiB, stored in parts}}
+Backup	System name		Backup
 Your caches	Scanner		Your caches
 Files	MainWindow		Files
 Setup only: leave out your personal files	MainWindow		Setup only: leave out your personal files
@@ -42,7 +43,6 @@ Your logs and temporary files	Scanner		Your logs and temporary files
 System settings	Scanner		System settings
 Size	MainWindow		Size
 Rebuilt on its own	MainWindow		Rebuilt on its own
-RenkuOS Backup	System name		RenkuOS Backup
 Not there	MainWindow		Not there
 {0, plural, one{# file} other{# files}}	MainWindow		{0, plural, one{# file} other{# files}}
 This version only shows what a backup would save. Nothing is written.	MainWindow		This version only shows what a backup would save. Nothing is written.

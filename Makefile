@@ -1,9 +1,9 @@
 ## SPDX-License-Identifier: MIT
-## Builds RenkuOS Backup on RenkuOS itself with the makefile-engine: run `make`.
+## Builds Backup on RenkuOS itself with the makefile-engine: run `make`.
 ## The command-line tool has its own: `make -f Makefile.tool`.
 ## ./install.sh builds and installs both.
 
-NAME = RenkuOSBackup
+NAME = Backup
 TYPE = APP
 APP_MIME_SIG = application/x-vnd.RenkuOS-Backup
 
@@ -13,7 +13,7 @@ SRCS = \
 	src/engine/Plan.cpp \
 	src/engine/Scanner.cpp \
 	src/engine/Units.cpp
-RDEFS = resources/RenkuOSBackup.rdef
+RDEFS = resources/Backup.rdef
 
 LOCAL_INCLUDE_PATHS = src/app src/engine
 

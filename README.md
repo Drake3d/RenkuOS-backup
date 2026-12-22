@@ -1,4 +1,4 @@
-# RenkuOS Backup
+# Backup
 
 Backup and restore for RenkuOS: it saves the apps you installed, your
 settings and your files to a USB stick or another disk, and puts them back on
@@ -27,9 +27,9 @@ Tick **Setup only** to leave out your personal files.
 From Terminal:
 
 ```sh
-renkuos-backup plan               # what a backup would save
-renkuos-backup plan --details     # with every package
-renkuos-backup plan --setup-only  # without your personal files
+backup plan               # what a backup would save
+backup plan --details     # with every package
+backup plan --setup-only  # without your personal files
 ```
 
 ## Installing
@@ -39,11 +39,11 @@ Download the `.hpkg` from the
 Terminal:
 
 ```sh
-pkgman install -H renkuos_backup-*.hpkg
+pkgman install -H backup-*.hpkg
 ```
 
-RenkuOS Backup then appears in Deskbar's Applications menu. To remove it:
-`pkgman uninstall renkuos_backup`.
+Backup then appears in Deskbar's Applications menu. To remove it:
+`pkgman uninstall backup`.
 
 ## Building
 
@@ -56,10 +56,10 @@ make -f Makefile.tool
 ```
 
 On another host with a RenkuOS build tree (set `RENKU_SOURCE`, default
-`../Source`), `./build.sh` cross-compiles `objects/RenkuOSBackup` and
-`objects/renkuos-backup`, `./build.sh package` also makes
-`objects/renkuos_backup-*.hpkg`, and `./build.sh catkeys` updates
-`locales/RenkuOSBackup/en.catkeys`. `./test-in-vm.sh` builds it, installs it in
+`../Source`), `./build.sh` cross-compiles `objects/Backup` and
+`objects/bin/backup`, `./build.sh package` also makes
+`objects/backup-*.hpkg`, and `./build.sh catkeys` updates
+`locales/Backup/en.catkeys`. `./test-in-vm.sh` builds it, installs it in
 the RenkuOS VM to open at login, and starts the VM.
 
 The code is in three parts: `src/engine` works out what to save, without any

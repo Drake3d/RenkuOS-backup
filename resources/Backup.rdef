@@ -5,7 +5,7 @@
 
 resource app_signature "application/x-vnd.RenkuOS-Backup";
 
-resource app_name_catalog_entry "x-vnd.RenkuOS-Backup:System name:RenkuOS Backup";
+resource app_name_catalog_entry "x-vnd.RenkuOS-Backup:System name:Backup";
 
 resource app_version {
 	major  = 0,
@@ -15,8 +15,8 @@ resource app_version {
 	variety = B_APPV_ALPHA,
 	internal = 1,
 
-	short_info = "RenkuOS Backup",
-	long_info  = "RenkuOS Backup ©2026 RenkuOS contributors"
+	short_info = "Backup",
+	long_info  = "Backup ©2026 RenkuOS contributors"
 };
 
 resource app_flags B_SINGLE_LAUNCH;

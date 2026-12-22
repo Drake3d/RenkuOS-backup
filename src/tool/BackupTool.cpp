@@ -3,10 +3,10 @@
  * SPDX-License-Identifier: MIT
  */
 
-// renkuos-backup: RenkuOS Backup from Terminal. For now it only shows what a
+// backup: the Backup app from Terminal. For now it only shows what a
 // backup would save:
 //
-//   renkuos-backup plan [--setup-only] [--details]
+//   backup plan [--setup-only] [--details]
 
 
 #include <stdio.h>
@@ -23,7 +23,7 @@ static void
 usage(FILE* out)
 {
 	fprintf(out,
-		"Usage: renkuos-backup plan [--setup-only] [--details]\n"
+		"Usage: backup plan [--setup-only] [--details]\n"
 		"\n"
 		"  plan          shows what a backup would save and what it would\n"
 		"                leave out; nothing is written anywhere\n"
@@ -181,7 +181,7 @@ plan_command(bool setupOnly, bool details)
 	Scanner scanner(setupOnly);
 	status_t status = scanner.Scan(plan);
 	if (status != B_OK) {
-		fprintf(stderr, "renkuos-backup: looking failed: %s\n",
+		fprintf(stderr, "backup: looking failed: %s\n",
 			strerror(status));
 		return 1;
 	}
@@ -219,11 +219,11 @@ main(int argc, char** argv)
 		return 0;
 	}
 	if (strcmp(command, "--version") == 0) {
-		printf("renkuos-backup %s\n", kVersion);
+		printf("backup %s\n", kVersion);
 		return 0;
 	}
 	if (strcmp(command, "plan") != 0) {
-		fprintf(stderr, "renkuos-backup: unknown command %s\n\n", command);
+		fprintf(stderr, "backup: unknown command %s\n\n", command);
 		usage(stderr);
 		return 1;
 	}
@@ -236,7 +236,7 @@ main(int argc, char** argv)
 		else if (strcmp(argv[i], "--details") == 0)
 			details = true;
 		else {
-			fprintf(stderr, "renkuos-backup: unknown option %s\n\n", argv[i]);
+			fprintf(stderr, "backup: unknown option %s\n\n", argv[i]);
 			usage(stderr);
 			return 1;
 		}

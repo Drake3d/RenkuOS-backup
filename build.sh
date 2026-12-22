@@ -1,14 +1,14 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 #
-# Cross-compiles RenkuOS Backup for RenkuOS x86_64 from a host with a
+# Cross-compiles Backup for RenkuOS x86_64 from a host with a
 # RenkuOS build tree. Set RENKU_SOURCE to the tree (default: ../Source).
 #
-#   ./build.sh            builds objects/RenkuOSBackup (the app),
-#                         objects/renkuos-backup (the command-line tool) and the
+#   ./build.sh            builds objects/Backup (the app),
+#                         objects/bin/backup (the command-line tool) and the
 #                         app's catalogs in objects/catalogs
-#   ./build.sh package    also packages them: objects/renkuos_backup-*.hpkg
-#   ./build.sh catkeys    updates locales/RenkuOSBackup/en.catkeys from the
+#   ./build.sh package    also packages them: objects/backup-*.hpkg
+#   ./build.sh catkeys    updates locales/Backup/en.catkeys from the
 #                         sources
 #   ./build.sh clean
 #
@@ -45,7 +45,7 @@ case "$1" in
 		;;
 esac
 
-mkdir -p "$OUT/lib"
+mkdir -p "$OUT/lib" "$OUT/bin"
 
 # The devel package's library links point into an installed system, so
 # gather the real libraries in one place for the linker.
@@ -102,16 +102,16 @@ resources()
 }
 
 if [ "$1" = catkeys ]; then
-	pre="$OUT/RenkuOSBackup.pre"
+	pre="$OUT/Backup.pre"
 	: > "$pre"
 	for source in $ENGINE $APP; do
 		$CXX $CXXFLAGS $INCLUDES -E -DB_COLLECTING_CATKEYS "src/$source.cpp" \
 			>> "$pre"
 	done
-	mkdir -p locales/RenkuOSBackup
-	echo "CATKEYS locales/RenkuOSBackup/en.catkeys"
+	mkdir -p locales/Backup
+	echo "CATKEYS locales/Backup/en.catkeys"
 	"$HOST_TOOLS/locale/collectcatkeys" -w -s x-vnd.RenkuOS-Backup \
-		-o locales/RenkuOSBackup/en.catkeys "$pre"
+		-o locales/Backup/en.catkeys "$pre"
 	rm -f "$pre"
 	exit 0
 fi
@@ -129,15 +129,15 @@ for source in $TOOL; do
 	tool="$tool $(compile $source)"
 done
 
-link "$OUT/RenkuOSBackup" $app $engine -lcolumnlistview -lbe -lpackage \
+link "$OUT/Backup" $app $engine -lcolumnlistview -lbe -lpackage \
 	-llocalestub
-resources "$OUT/RenkuOSBackup" resources/RenkuOSBackup.rdef
-link "$OUT/renkuos-backup" $tool $engine -lbe -lpackage
-resources "$OUT/renkuos-backup" resources/renkuos-backup.rdef
+resources "$OUT/Backup" resources/Backup.rdef
+link "$OUT/bin/backup" $tool $engine -lbe -lpackage
+resources "$OUT/bin/backup" resources/backup-tool.rdef
 
 rm -rf "$OUT/catalogs"
 mkdir -p "$OUT/catalogs/x-vnd.RenkuOS-Backup"
-for keys in locales/RenkuOSBackup/*.catkeys; do
+for keys in locales/Backup/*.catkeys; do
 	[ -e "$keys" ] || continue
 	language=$(basename "$keys" .catkeys)
 	echo "CATALOG x-vnd.RenkuOS-Backup/$language.catalog"
@@ -145,26 +145,26 @@ for keys in locales/RenkuOSBackup/*.catkeys; do
 		-o "$OUT/catalogs/x-vnd.RenkuOS-Backup/$language.catalog" "$keys"
 done
 
-echo "Built $OUT/RenkuOSBackup and $OUT/renkuos-backup"
+echo "Built $OUT/Backup and $OUT/bin/backup"
 
 [ "$1" = package ] || exit 0
 
-# The package, laid out as it's installed: RenkuOS Backup in apps, linked into
-# Deskbar's Applications menu, renkuos-backup in bin, and the catalogs.
+# The package, laid out as it's installed: Backup in apps, linked into
+# Deskbar's Applications menu, backup in bin, and the catalogs.
 read VERSION REVISION < packaging/VERSION
 STAGE="$OUT/package"
 rm -rf "$STAGE"
 mkdir -p "$STAGE/apps" "$STAGE/bin" "$STAGE/data/deskbar/menu/Applications"
-cp -p "$OUT/RenkuOSBackup" "$STAGE/apps/RenkuOS Backup"
-cp -p "$OUT/renkuos-backup" "$STAGE/bin/renkuos-backup"
-ln -s "../../../../apps/RenkuOS Backup" \
-	"$STAGE/data/deskbar/menu/Applications/RenkuOS Backup"
+cp -p "$OUT/Backup" "$STAGE/apps/Backup"
+cp -p "$OUT/bin/backup" "$STAGE/bin/backup"
+ln -s "../../../../apps/Backup" \
+	"$STAGE/data/deskbar/menu/Applications/Backup"
 mkdir -p "$STAGE/data/locale"
 cp -R "$OUT/catalogs" "$STAGE/data/locale/catalogs"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@REVISION@/$REVISION/g" \
-	packaging/renkuos_backup.PackageInfo > "$STAGE/.PackageInfo"
+	packaging/backup.PackageInfo > "$STAGE/.PackageInfo"
 
-PACKAGE="$OUT/renkuos_backup-$VERSION-$REVISION-x86_64.hpkg"
+PACKAGE="$OUT/backup-$VERSION-$REVISION-x86_64.hpkg"
 rm -f "$PACKAGE"
 echo "PACKAGE $(basename "$PACKAGE")"
 "$HOST_TOOLS/package/package" create -C "$STAGE" "$PACKAGE"

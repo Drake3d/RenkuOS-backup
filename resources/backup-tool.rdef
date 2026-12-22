@@ -13,8 +13,8 @@ resource app_version {
 	variety = B_APPV_ALPHA,
 	internal = 1,
 
-	short_info = "renkuos-backup",
-	long_info  = "renkuos-backup ©2026 RenkuOS contributors"
+	short_info = "backup",
+	long_info  = "backup ©2026 RenkuOS contributors"
 };
 
 resource app_flags B_MULTIPLE_LAUNCH | B_BACKGROUND_APP;
