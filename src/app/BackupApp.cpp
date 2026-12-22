@@ -15,7 +15,7 @@
 #define B_TRANSLATION_CONTEXT "BackupApp"
 
 
-static const char* kSignature = "application/x-vnd.Renku-Backup";
+static const char* kSignature = "application/x-vnd.RenkuOS-Backup";
 
 
 class BackupApp : public BApplication {
@@ -46,7 +46,7 @@ public:
 	virtual void AboutRequested()
 	{
 		BAboutWindow* about = new BAboutWindow(
-			B_TRANSLATE_SYSTEM_NAME("Renku Backup"), kSignature);
+			B_TRANSLATE_SYSTEM_NAME("RenkuOS Backup"), kSignature);
 		about->AddDescription(B_TRANSLATE("Back up the apps you installed, "
 			"your settings and your files to another disk, and put them back "
 			"on this computer or a fresh installation."));

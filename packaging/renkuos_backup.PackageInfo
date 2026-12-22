@@ -1,11 +1,11 @@
 # Template for the package build.sh makes with "./build.sh package".
 # @VERSION@ and @REVISION@ come from packaging/VERSION.
 
-name			renku_backup
+name			renkuos_backup
 version			@VERSION@-@REVISION@
 architecture	x86_64
 summary			"Back up and restore your RenkuOS setup and files"
-description		"Renku Backup saves the apps you installed, your settings and your files to a USB stick or another disk, and puts them back on the same computer or on a fresh installation without a network. This early version shows what a backup would save; it does not save anything yet."
+description		"RenkuOS Backup saves the apps you installed, your settings and your files to a USB stick or another disk, and puts them back on the same computer or on a fresh installation without a network. This early version shows what a backup would save; it does not save anything yet."
 packager		"David Doane <drake3d@yahoo.com>"
 vendor			"RenkuOS"
 copyrights {
@@ -15,12 +15,12 @@ licenses {
 	"MIT"
 }
 urls {
-	"https://github.com/Drake3d/renku-backup"
+	"https://github.com/Drake3d/RenkuOS-backup"
 }
 provides {
-	renku_backup = @VERSION@
-	app:RenkuBackup = @VERSION@
-	cmd:renku_backup = @VERSION@
+	renkuos_backup = @VERSION@
+	app:RenkuOSBackup = @VERSION@
+	cmd:renkuos_backup = @VERSION@
 }
 requires {
 	haiku >= r1~beta5

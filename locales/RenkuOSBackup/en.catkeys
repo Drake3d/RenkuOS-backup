@@ -1,4 +1,4 @@
-1	english	x-vnd.Renku-Backup	171952690
+1	english	x-vnd.RenkuOS-Backup	485735488
 Personal files, left out by \"Setup only\"	MainWindow		Personal files, left out by \"Setup only\"
 Packages of this build of RenkuOS	MainWindow		Packages of this build of RenkuOS
 System apps installed by hand	Scanner		System apps installed by hand
@@ -33,7 +33,6 @@ Drivers in it are saved but not put back	MainWindow		Drivers in it are saved but
 Problems	MainWindow		Problems
 What	MainWindow		What
 Every file can be read.	MainWindow		Every file can be read.
-Renku Backup	System name		Renku Backup
 Empty it, or take out what you want to keep	MainWindow		Empty it, or take out what you want to keep
 {0, plural, one{# can't be read}other{# can't be read}}	MainWindow		{0, plural, one{# can't be read}other{# can't be read}}
 Back up the apps you installed, your settings and your files to another disk, and put them back on this computer or a fresh installation.	BackupApp		Back up the apps you installed, your settings and your files to another disk, and put them back on this computer or a fresh installation.
@@ -43,6 +42,7 @@ Your logs and temporary files	Scanner		Your logs and temporary files
 System settings	Scanner		System settings
 Size	MainWindow		Size
 Rebuilt on its own	MainWindow		Rebuilt on its own
+RenkuOS Backup	System name		RenkuOS Backup
 Not there	MainWindow		Not there
 {0, plural, one{# file} other{# files}}	MainWindow		{0, plural, one{# file} other{# files}}
 This version only shows what a backup would save. Nothing is written.	MainWindow		This version only shows what a backup would save. Nothing is written.

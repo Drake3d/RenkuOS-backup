@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 #
-# Draws the Renku Backup icon in the RenkuOS style: a navy external disk,
+# Draws the RenkuOS Backup icon in the RenkuOS style: a navy external disk,
 # seen at a slight angle like the other RenkuOS icons, with the logo's orange
-# arrow going down into it. Writes RenkuBackup.hvif next to this script and
-# the icon resource in ../RenkuBackup.rdef.
+# arrow going down into it. Writes RenkuOSBackup.hvif next to this script and
+# the icon resource in ../RenkuOSBackup.rdef.
 #
 #   make_icon.py
 #
@@ -72,11 +72,11 @@ END = "// END ICON\n"
 
 def main():
 	data = disk().encode()
-	with open(os.path.join(HERE, "RenkuBackup.hvif"), "wb") as f:
+	with open(os.path.join(HERE, "RenkuOSBackup.hvif"), "wb") as f:
 		f.write(data)
-	print("Renku Backup: %d bytes" % len(data))
+	print("RenkuOS Backup: %d bytes" % len(data))
 
-	path = os.path.join(HERE, "..", "RenkuBackup.rdef")
+	path = os.path.join(HERE, "..", "RenkuOSBackup.rdef")
 	text = open(path).read()
 	block = BEGIN + "\nresource vector_icon {\n%s};\n" % rdef_hex(data) + END
 	if BEGIN in text:

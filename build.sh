@@ -1,14 +1,14 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 #
-# Cross-compiles Renku Backup for RenkuOS x86_64 from a host with a
+# Cross-compiles RenkuOS Backup for RenkuOS x86_64 from a host with a
 # RenkuOS build tree. Set RENKU_SOURCE to the tree (default: ../Source).
 #
-#   ./build.sh            builds objects/RenkuBackup (the app),
-#                         objects/renku-backup (the command-line tool) and the
+#   ./build.sh            builds objects/RenkuOSBackup (the app),
+#                         objects/renkuos-backup (the command-line tool) and the
 #                         app's catalogs in objects/catalogs
-#   ./build.sh package    also packages them: objects/renku_backup-*.hpkg
-#   ./build.sh catkeys    updates locales/RenkuBackup/en.catkeys from the
+#   ./build.sh package    also packages them: objects/renkuos_backup-*.hpkg
+#   ./build.sh catkeys    updates locales/RenkuOSBackup/en.catkeys from the
 #                         sources
 #   ./build.sh clean
 #
@@ -102,16 +102,16 @@ resources()
 }
 
 if [ "$1" = catkeys ]; then
-	pre="$OUT/RenkuBackup.pre"
+	pre="$OUT/RenkuOSBackup.pre"
 	: > "$pre"
 	for source in $ENGINE $APP; do
 		$CXX $CXXFLAGS $INCLUDES -E -DB_COLLECTING_CATKEYS "src/$source.cpp" \
 			>> "$pre"
 	done
-	mkdir -p locales/RenkuBackup
-	echo "CATKEYS locales/RenkuBackup/en.catkeys"
-	"$HOST_TOOLS/locale/collectcatkeys" -w -s x-vnd.Renku-Backup \
-		-o locales/RenkuBackup/en.catkeys "$pre"
+	mkdir -p locales/RenkuOSBackup
+	echo "CATKEYS locales/RenkuOSBackup/en.catkeys"
+	"$HOST_TOOLS/locale/collectcatkeys" -w -s x-vnd.RenkuOS-Backup \
+		-o locales/RenkuOSBackup/en.catkeys "$pre"
 	rm -f "$pre"
 	exit 0
 fi
@@ -129,42 +129,42 @@ for source in $TOOL; do
 	tool="$tool $(compile $source)"
 done
 
-link "$OUT/RenkuBackup" $app $engine -lcolumnlistview -lbe -lpackage \
+link "$OUT/RenkuOSBackup" $app $engine -lcolumnlistview -lbe -lpackage \
 	-llocalestub
-resources "$OUT/RenkuBackup" resources/RenkuBackup.rdef
-link "$OUT/renku-backup" $tool $engine -lbe -lpackage
-resources "$OUT/renku-backup" resources/renku-backup.rdef
+resources "$OUT/RenkuOSBackup" resources/RenkuOSBackup.rdef
+link "$OUT/renkuos-backup" $tool $engine -lbe -lpackage
+resources "$OUT/renkuos-backup" resources/renkuos-backup.rdef
 
 rm -rf "$OUT/catalogs"
-mkdir -p "$OUT/catalogs/x-vnd.Renku-Backup"
-for keys in locales/RenkuBackup/*.catkeys; do
+mkdir -p "$OUT/catalogs/x-vnd.RenkuOS-Backup"
+for keys in locales/RenkuOSBackup/*.catkeys; do
 	[ -e "$keys" ] || continue
 	language=$(basename "$keys" .catkeys)
-	echo "CATALOG x-vnd.Renku-Backup/$language.catalog"
-	"$HOST_TOOLS/locale/linkcatkeys" -l "$language" -s x-vnd.Renku-Backup \
-		-o "$OUT/catalogs/x-vnd.Renku-Backup/$language.catalog" "$keys"
+	echo "CATALOG x-vnd.RenkuOS-Backup/$language.catalog"
+	"$HOST_TOOLS/locale/linkcatkeys" -l "$language" -s x-vnd.RenkuOS-Backup \
+		-o "$OUT/catalogs/x-vnd.RenkuOS-Backup/$language.catalog" "$keys"
 done
 
-echo "Built $OUT/RenkuBackup and $OUT/renku-backup"
+echo "Built $OUT/RenkuOSBackup and $OUT/renkuos-backup"
 
 [ "$1" = package ] || exit 0
 
-# The package, laid out as it's installed: Renku Backup in apps, linked into
-# Deskbar's Applications menu, renku-backup in bin, and the catalogs.
+# The package, laid out as it's installed: RenkuOS Backup in apps, linked into
+# Deskbar's Applications menu, renkuos-backup in bin, and the catalogs.
 read VERSION REVISION < packaging/VERSION
 STAGE="$OUT/package"
 rm -rf "$STAGE"
 mkdir -p "$STAGE/apps" "$STAGE/bin" "$STAGE/data/deskbar/menu/Applications"
-cp -p "$OUT/RenkuBackup" "$STAGE/apps/Renku Backup"
-cp -p "$OUT/renku-backup" "$STAGE/bin/renku-backup"
-ln -s "../../../../apps/Renku Backup" \
-	"$STAGE/data/deskbar/menu/Applications/Renku Backup"
+cp -p "$OUT/RenkuOSBackup" "$STAGE/apps/RenkuOS Backup"
+cp -p "$OUT/renkuos-backup" "$STAGE/bin/renkuos-backup"
+ln -s "../../../../apps/RenkuOS Backup" \
+	"$STAGE/data/deskbar/menu/Applications/RenkuOS Backup"
 mkdir -p "$STAGE/data/locale"
 cp -R "$OUT/catalogs" "$STAGE/data/locale/catalogs"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@REVISION@/$REVISION/g" \
-	packaging/renku_backup.PackageInfo > "$STAGE/.PackageInfo"
+	packaging/renkuos_backup.PackageInfo > "$STAGE/.PackageInfo"
 
-PACKAGE="$OUT/renku_backup-$VERSION-$REVISION-x86_64.hpkg"
+PACKAGE="$OUT/renkuos_backup-$VERSION-$REVISION-x86_64.hpkg"
 rm -f "$PACKAGE"
 echo "PACKAGE $(basename "$PACKAGE")"
 "$HOST_TOOLS/package/package" create -C "$STAGE" "$PACKAGE"

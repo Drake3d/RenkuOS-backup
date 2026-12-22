@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Renku Backup: design
+# RenkuOS Backup: design
 
-*Draft, 2026-12-21. Working name "Renku Backup". Nothing is built yet.*
+*Draft, 2026-12-21. Working name "RenkuOS Backup". Nothing is built yet.*
 
-Renku Backup is a native RenkuOS app that saves your setup and your files to
+RenkuOS Backup is a native RenkuOS app that saves your setup and your files to
 another disk, and puts them back on the same machine or onto a fresh
 installation, without a network. It replaces the shell kit (`backup.sh`,
 `restore.sh`) and keeps what that kit learned.
@@ -94,9 +94,9 @@ may erase it (the kit refused `/boot/*` for the same reason).
 | exFAT | **no** | yes | RenkuOS reads exFAT but cannot write it (its exFAT driver is read-only). The app shows the disk as "read only". A backup copied onto exFAT from another computer can still be restored. |
 | NTFS, ext4, HFS+, APFS | only if RenkuOS can write it | if RenkuOS can read it | Same rules: the app checks `B_FS_IS_READONLY` and attribute support from `fs_stat_dev()`, not the name. |
 
-Backups live in a `Renku Backups` folder at the top of the disk, one folder
+Backups live in a `RenkuOS Backups` folder at the top of the disk, one folder
 per machine (named after the computer), with one subfolder per backup set. A
-copy of the Renku Backup package itself is put at the top of `Renku Backups`,
+copy of the RenkuOS Backup package itself is put at the top of `RenkuOS Backups`,
 so a fresh installation can install the app from the stick to restore
 (section 5.1).
 
@@ -107,8 +107,8 @@ so a fresh installation can install the app from the stick to restore
 Every backup uses the same layout, on BFS and FAT alike:
 
 ```
-Renku Backups/
-  renku_backup-<version>-x86_64.hpkg      the app, for offline restores
+RenkuOS Backups/
+  renkuos_backup-<version>-x86_64.hpkg      the app, for offline restores
   <computer name>/
     2026-12-21 Full/                      a backup set: one full backup …
       manifest                            what was saved, and its checksums
@@ -185,8 +185,8 @@ using the OpenSSL already in the image) is milestone 9.
 
 ### 5.1 Getting the app onto a fresh install
 
-After a new installation there is no Renku Backup yet and maybe no network.
-Double-click `renku_backup-….hpkg` at the top of `Renku Backups` (or
+After a new installation there is no RenkuOS Backup yet and maybe no network.
+Double-click `renkuos_backup-….hpkg` at the top of `RenkuOS Backups` (or
 `pkgman install -H` it) and the app installs offline. Once RenkuOS ships it
 in the image, this step goes away.
 
@@ -208,7 +208,7 @@ Like `restore.sh`, which fixed the 17 failed apps:
 ### 5.3 Same machine, or a kept home folder
 
 When the backup is made, the app writes the backup's id into
-`~/config/settings/Renku Backup/backups`. At restore time:
+`~/config/settings/RenkuOS Backup/backups`. At restore time:
 
 - **Fresh home folder** (no id found): settings and files are put back as
   they were.
@@ -232,7 +232,7 @@ combines the full backup with the changes up to that date.
 When settings were restored, the app asks to restart and does a quick restart,
 so the desktop doesn't save its own settings over the restored ones.
 
-A log of every restore is saved in `~/config/settings/Renku Backup/logs`.
+A log of every restore is saved in `~/config/settings/RenkuOS Backup/logs`.
 
 ## 6. The interface
 
@@ -259,7 +259,7 @@ icon comes with automatic backups (section 6.3).
 ### 6.3 When backups happen
 
 **Now: on demand only.** A backup runs when you click **Back Up Now**, or
-run `renku-backup backup` in Terminal. There is no background helper, no
+run `renkuos-backup backup` in Terminal. There is no background helper, no
 schedule and nothing running when the window is closed. The window shows when
 the last backup was made, so you can tell when it's time for another.
 
@@ -283,7 +283,7 @@ the background. Notes for then:
 The repository follows Renku Kura and Dock:
 
 ```
-renku-backup/
+RenkuOS-backup/
   LICENSE                  MIT
   README.md
   Makefile                 makefile-engine build on RenkuOS
@@ -292,22 +292,22 @@ renku-backup/
   test-in-vm.sh            build, install into the RenkuOS VM, start it
   docs/design.md           this file
   packaging/VERSION
-  packaging/renku_backup.PackageInfo
-  resources/RenkuBackup.rdef, resources/icons/…
-  locales/RenkuBackup/en.catkeys
+  packaging/renkuos_backup.PackageInfo
+  resources/RenkuOSBackup.rdef, resources/icons/…
+  locales/RenkuOSBackup/en.catkeys
   src/engine/              scanning, archives, manifest, restore: no windows
   src/app/                 windows
-  src/tool/                renku-backup, a command-line tool on the engine
+  src/tool/                renkuos-backup, a command-line tool on the engine
   tests/                   engine tests that run in the VM
 ```
 
-- Signature `application/x-vnd.Renku-Backup`; package `renku_backup`,
+- Signature `application/x-vnd.RenkuOS-Backup`; package `renkuos_backup`,
   version `0.1.0~alpha1` to start.
-- The package puts the app in `apps/Renku Backup`, a link in Deskbar's
-  Applications menu, the command-line tool in `bin/renku-backup`, and the
+- The package puts the app in `apps/RenkuOS Backup`, a link in Deskbar's
+  Applications menu, the command-line tool in `bin/renkuos-backup`, and the
   catalogs.
 - The engine is separate from the windows so the command-line tool can drive
-  it for tests and scripts: `renku-backup plan`, `backup`, `check`,
+  it for tests and scripts: `renkuos-backup plan`, `backup`, `check`,
   `restore`.
 - Every source file starts with `SPDX-License-Identifier: MIT`. Commits are
   signed off (`git commit -s`). Linux or other GPL code is used for facts only,
@@ -325,7 +325,7 @@ MacBook.
    `Makefile`, `test-in-vm.sh`, package. The engine scans packages
    (added / updated system / `_hrev`), settings and the home folder, with
    sizes and what is left out. The command-line tool prints it
-   (`renku-backup plan`); a first window shows the same.
+   (`renkuos-backup plan`); a first window shows the same.
    *Test:* in the VM, the list matches `pkgman list` and `du`; nothing is
    written anywhere.
 2. **Choosing a disk.** List writable disks; refuse the boot disk; mark

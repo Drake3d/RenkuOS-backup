@@ -69,7 +69,7 @@ public:
 
 MainWindow::MainWindow()
 	:
-	BWindow(BRect(0, 0, 799, 559), B_TRANSLATE_SYSTEM_NAME("Renku Backup"),
+	BWindow(BRect(0, 0, 799, 559), B_TRANSLATE_SYSTEM_NAME("RenkuOS Backup"),
 		B_TITLED_WINDOW, B_AUTO_UPDATE_SIZE_LIMITS | B_QUIT_ON_WINDOW_CLOSE),
 	fScanner(NULL),
 	fScanThread(-1),

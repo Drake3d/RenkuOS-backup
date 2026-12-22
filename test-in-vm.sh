@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 #
-# Builds Renku Backup, installs it into the RenkuOS VM, set to open at login,
+# Builds RenkuOS Backup, installs it into the RenkuOS VM, set to open at login,
 # and starts the VM, so a change can be tried with one command:
 #
 #   ./test-in-vm.sh              build, install, open the VM in a window
@@ -9,7 +9,7 @@
 #
 # The command-line tool goes into the VM's apps folder too; in the VM's
 # Terminal run it as:
-#   ~/config/non-packaged/apps/renku-backup plan
+#   ~/config/non-packaged/apps/renkuos-backup plan
 #
 # Uses renku-vm.sh (set RENKU_VM to its path), which needs the VM disk made
 # once with "renku-vm.sh create". The VM must be shut down first: the disk
@@ -23,7 +23,7 @@ RENKU_VM=${RENKU_VM:-$HOME/RenkuVM/renku-vm.sh}
 
 ./build.sh
 
-"$RENKU_VM" install objects/renku-backup
-"$RENKU_VM" install --launch objects/RenkuBackup
+"$RENKU_VM" install objects/renkuos-backup
+"$RENKU_VM" install --launch objects/RenkuOSBackup
 
 exec "$RENKU_VM" run "$@"
