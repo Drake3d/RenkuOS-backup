@@ -1,0 +1,48 @@
+1	english	x-vnd.Renku-Backup	171952690
+Personal files, left out by \"Setup only\"	MainWindow		Personal files, left out by \"Setup only\"
+Packages of this build of RenkuOS	MainWindow		Packages of this build of RenkuOS
+System apps installed by hand	Scanner		System apps installed by hand
+{0, plural, one{# package} other{# packages}}	MainWindow		{0, plural, one{# package} other{# packages}}
+Not needed after a restart	MainWindow		Not needed after a restart
+Holds your saved passwords and keys	MainWindow		Holds your saved passwords and keys
+Your files	MainWindow		Your files
+Your apps installed by hand	Scanner		Your apps installed by hand
+Not in the backup	MainWindow		Not in the backup
+Note	MainWindow		Note
+Apps	MainWindow		Apps
+Your settings	Scanner		Your settings
+Saved, so that a restore works without a network	MainWindow		Saved, so that a restore works without a network
+Looking at %title%… {0, plural, one{# file} other{# files}} so far	MainWindow		Looking at %title%… {0, plural, one{# file} other{# files}} so far
+Look again	MainWindow		Look again
+System logs, temporary files and swap	Scanner		System logs, temporary files and swap
+{0, plural, one{# problem: see \"Problems\" in the list}other{# problems: see \"Problems\" in the list}}	MainWindow		{0, plural, one{# problem: see \"Problems\" in the list}other{# problems: see \"Problems\" in the list}}
+System caches	Scanner		System caches
+Looking failed.	MainWindow		Looking failed.
+Left out	MainWindow		Left out
+{0, plural, one{# file over 3.5 GiB, stored in parts}other{# files over 3.5 GiB, stored in parts}}	MainWindow		{0, plural, one{# file over 3.5 GiB, stored in parts}other{# files over 3.5 GiB, stored in parts}}
+Your caches	Scanner		Your caches
+Files	MainWindow		Files
+Setup only: leave out your personal files	MainWindow		Setup only: leave out your personal files
+Listed, not saved: they fit only this build	MainWindow		Listed, not saved: they fit only this build
+Your packages	MainWindow		Your packages
+Trash	Scanner		Trash
+A backup would save about %s, before compression.	MainWindow		A backup would save about %s, before compression.
+System packages	MainWindow		System packages
+Couldn't start looking.	MainWindow		Couldn't start looking.
+Drivers in it are saved but not put back	MainWindow		Drivers in it are saved but not put back
+Problems	MainWindow		Problems
+What	MainWindow		What
+Every file can be read.	MainWindow		Every file can be read.
+Renku Backup	System name		Renku Backup
+Empty it, or take out what you want to keep	MainWindow		Empty it, or take out what you want to keep
+{0, plural, one{# can't be read}other{# can't be read}}	MainWindow		{0, plural, one{# can't be read}other{# can't be read}}
+Back up the apps you installed, your settings and your files to another disk, and put them back on this computer or a fresh installation.	BackupApp		Back up the apps you installed, your settings and your files to another disk, and put them back on this computer or a fresh installation.
+Settings	MainWindow		Settings
+Looking at what a backup would save…	MainWindow		Looking at what a backup would save…
+Your logs and temporary files	Scanner		Your logs and temporary files
+System settings	Scanner		System settings
+Size	MainWindow		Size
+Rebuilt on its own	MainWindow		Rebuilt on its own
+Not there	MainWindow		Not there
+{0, plural, one{# file} other{# files}}	MainWindow		{0, plural, one{# file} other{# files}}
+This version only shows what a backup would save. Nothing is written.	MainWindow		This version only shows what a backup would save. Nothing is written.
